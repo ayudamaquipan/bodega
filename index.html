@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -46,7 +47,7 @@
         }
 
         /* LOGIN CON ANIMACIÓN */
-        .login-wrapper { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+        .login-wrapper { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 15px; }
         .login-card { background: white; padding: 3rem; border-radius: 20px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: zoomIn 0.5s ease; }
         .hidden { display: none !important; }
 
@@ -73,7 +74,7 @@
         .service-card { 
             border-radius: var(--radius); margin-bottom: 15px; display: flex; overflow: hidden; 
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; 
-            opacity: 0; animation: fadeInUp 0.5s forwards; /* Animación base */
+            opacity: 0; animation: fadeInUp 0.5s forwards;
         }
         .service-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
         
@@ -104,14 +105,14 @@
         .chat-bubble.user { background: #fff; border-bottom-left-radius: 2px; border: 1px solid #e2e8f0; color: #1e293b; align-self: flex-start; }
         .chat-bubble.admin { background: #dbeafe; border-bottom-right-radius: 2px; color: #1e40af; align-self: flex-end; }
         
-        /* --- ESTILOS NUEVOS PARA AUDITORÍA (DIFF) --- */
+        /* AUDITORÍA (DIFF) */
         .diff-log {
             font-size: 0.75rem;
             background: rgba(0,0,0,0.05);
             padding: 5px;
             margin-top: 5px;
             border-radius: 6px;
-            border-left: 3px solid #f59e0b; /* Naranja para cambios */
+            border-left: 3px solid #f59e0b;
             font-family: monospace;
             color: #444;
         }
@@ -157,9 +158,9 @@
         .bg-st-proceso { background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
         .bg-st-espera { background: #fef2f2; color: #b91c1c; border: 1px solid #fee2e2; }
         .bg-st-terminado { background: #ecfdf5; color: #047857; border: 1px solid #d1fae5; }
-	.strip-insumo { background-color: #8b5cf6; }
+        .strip-insumo { background-color: #8b5cf6; }
         .bg-st-insumo { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
-        .bg-secondary { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; } /* Para eliminados */
+        .bg-secondary { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
 
         /* Inputs de Fecha en la barra de filtros */
         input[type="date"]::-webkit-inner-spin-button,
@@ -168,19 +169,19 @@
         }
         input[type="date"]:hover::-webkit-calendar-picker-indicator { opacity: 1; transform: scale(1.1); }
 
-/* --- EVIDENCIAS FOTOGRÁFICAS (BODEGA) --- */
-.foto-equipo-container { display: flex; gap: 10px; overflow-x: auto; padding: 5px 0; align-items: center; }
-.foto-wrapper { position: relative; display: inline-block; flex-shrink: 0; }
-.foto-wrapper img { height: 100px; border-radius: 8px; border: 1px solid #cbd5e1; cursor: pointer; transition: transform 0.2s, border-color 0.2s; object-fit: cover; }
-.foto-wrapper img:hover { transform: scale(1.05); border-color: #3b82f6; }
-.btn-eliminar-foto { position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: 0.2s;}
-.btn-eliminar-foto:hover { background: #dc2626; transform: scale(1.1); }
+        /* --- EVIDENCIAS FOTOGRÁFICAS (BODEGA) --- */
+        .foto-equipo-container { display: flex; gap: 10px; overflow-x: auto; padding: 5px 0; align-items: center; }
+        .foto-wrapper { position: relative; display: inline-block; flex-shrink: 0; }
+        .foto-wrapper img { height: 100px; border-radius: 8px; border: 1px solid #cbd5e1; cursor: pointer; transition: transform 0.2s, border-color 0.2s; object-fit: cover; }
+        .foto-wrapper img:hover { transform: scale(1.05); border-color: #3b82f6; }
+        .btn-eliminar-foto { position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: 0.2s;}
+        .btn-eliminar-foto:hover { background: #dc2626; transform: scale(1.1); }
 
-/* Visor Lightbox */
-#modalVisorFoto { position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
-#img-visor { max-width: 90vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); object-fit: contain; }
-.close-visor { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; z-index: 2001; transition: 0.2s; line-height: 1; }
-.close-visor:hover { color: #f87171; transform: scale(1.1); }
+        /* Visor Lightbox */
+        #modalVisorFoto { position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        #img-visor { max-width: 90vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); object-fit: contain; }
+        .close-visor { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; z-index: 2001; transition: 0.2s; line-height: 1; }
+        .close-visor:hover { color: #f87171; transform: scale(1.1); }
     </style>
 </head>
 <body>
@@ -188,15 +189,24 @@
 <div id="loginScreen" class="login-wrapper">
     <div class="login-card glass">
         <div class="mb-4">
-            <i class="fas fa-cubes fa-3x text-primary animate__animated animate__bounceIn"></i>
+            <i class="fas fa-shield-alt fa-3x text-primary animate__animated animate__bounceIn"></i>
         </div>
         <h3 class="fw-bold mb-1 text-dark">MAQUIPAN</h3>
         <p class="text-muted small mb-4">Sistema de Gestión de Producción</p>
         <form id="loginForm" onsubmit="app.login(event)">
-            <div class="form-floating mb-3"><input type="text" class="form-control rounded-4" id="uUser" placeholder="User" required><label>Usuario</label></div>
-            <div class="form-floating mb-4"><input type="password" class="form-control rounded-4" id="uPass" placeholder="Pass" required><label>Contraseña</label></div>
-            <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-4 shadow-sm">INGRESAR</button>
-            <p id="loginError" class="text-danger small mt-3 hidden animate__animated animate__headShake">Credenciales incorrectas</p>
+            <div class="form-floating mb-3">
+                <input type="email" class="form-control rounded-4" id="uUser" placeholder="correo@maquipan.cl" autocomplete="username" required>
+                <label>Correo electrónico</label>
+            </div>
+            <div class="form-floating mb-4">
+                <input type="password" class="form-control rounded-4" id="uPass" placeholder="Contraseña" autocomplete="current-password" required>
+                <label>Contraseña</label>
+            </div>
+            <button type="submit" id="btnLoginSubmit" class="btn btn-primary w-100 py-3 fw-bold rounded-4 shadow-sm">INGRESAR</button>
+            <p id="loginError" class="text-danger small mt-3 hidden animate__animated animate__headShake"></p>
+            <div class="mt-3">
+                <a href="#" onclick="app.resetPassword(event)" class="text-muted small text-decoration-none">¿Olvidaste tu contraseña?</a>
+            </div>
         </form>
     </div>
 </div>
@@ -206,13 +216,16 @@
 
     <nav class="navbar-custom glass mb-4">
         <div class="container d-flex justify-content-between align-items-center">
-            <h5 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2"><i class="fas fa-layer-group text-primary"></i> MAQUIPAN <span class="badge bg-light text-secondary border rounded-pill fw-normal" style="font-size:0.6em">PRO</span></h5>
+            <h5 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+                <i class="fas fa-layer-group text-primary"></i> MAQUIPAN 
+                <span class="badge bg-light text-secondary border rounded-pill fw-normal" style="font-size:0.6em">PRO</span>
+            </h5>
             <div class="d-flex align-items-center gap-3">
                 <button class="nav-icon-btn" id="bellBtn" onclick="app.filterByWarning()"><i class="fas fa-bell"></i><div class="notification-badge" id="notifBadge">0</div></button>
                 <div class="d-flex align-items-center bg-white rounded-pill px-3 py-1 border gap-2 shadow-sm">
                     <span id="userDisplay" class="fw-bold small text-dark">Usuario</span>
                     <div style="width:1px; height:15px; background:#e2e8f0;"></div>
-                    <a href="#" onclick="app.logout()" class="text-danger small fw-bold text-decoration-none hover-scale"><i class="fas fa-sign-out-alt"></i></a>
+                    <a href="#" onclick="app.logout()" class="text-danger small fw-bold text-decoration-none hover-scale" title="Cerrar Sesión"><i class="fas fa-sign-out-alt"></i></a>
                 </div>
             </div>
         </div>
@@ -231,29 +244,28 @@
             <div class="kpi-pill glass" style="border-left: 5px solid #10b981;"><div class="kpi-number text-success" id="kpi-done">0</div><div class="kpi-label">Listos</div><i class="fas fa-check-circle fa-2x text-success opacity-25 ms-auto"></i></div>
         </div>
 
-<div id="analyticsSection" class="glass animate__animated animate__fadeInDown">
-    <div class="row">
-        <div class="col-md-4 mb-3">
-            <h6 class="text-center small text-muted mb-3 fw-bold">ESTADO GLOBAL</h6>
-            <div class="chart-wrapper"><canvas id="chartStatus"></canvas></div>
-        </div>
-        <div class="col-md-8 mb-3">
-            <h6 class="text-center small text-muted mb-3 fw-bold">SOLICITUDES (ÚLTIMOS 7 DÍAS)</h6>
-            <div class="chart-wrapper"><canvas id="chartWeekly"></canvas></div>
-        </div>
-        
-        <div class="col-12 mt-2">
-            <hr class="opacity-25">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="small text-muted fw-bold mb-0">TOP 10 PRODUCTOS MÁS SOLICITADOS</h6>
-                <span class="badge bg-primary text-white" id="topProductBadge">🏆 Líder: ---</span>
+        <div id="analyticsSection" class="glass animate__animated animate__fadeInDown">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h6 class="text-center small text-muted mb-3 fw-bold">ESTADO GLOBAL</h6>
+                    <div class="chart-wrapper"><canvas id="chartStatus"></canvas></div>
+                </div>
+                <div class="col-md-8 mb-3">
+                    <h6 class="text-center small text-muted mb-3 fw-bold">SOLICITUDES (ÚLTIMOS 7 DÍAS)</h6>
+                    <div class="chart-wrapper"><canvas id="chartWeekly"></canvas></div>
+                </div>
+                <div class="col-12 mt-2">
+                    <hr class="opacity-25">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="small text-muted fw-bold mb-0">TOP 10 PRODUCTOS MÁS SOLICITADOS</h6>
+                        <span class="badge bg-primary text-white" id="topProductBadge">🏆 Líder: ---</span>
+                    </div>
+                    <div class="chart-wrapper" style="height: 300px;">
+                        <canvas id="chartProducts"></canvas>
+                    </div>
+                </div>
             </div>
-            <div class="chart-wrapper" style="height: 300px;">
-                <canvas id="chartProducts"></canvas>
-            </div>
         </div>
-    </div>
-</div>
 
         <div id="view-bodega" class="role-view hidden mb-4">
             <div class="card border-0 shadow-sm glass p-4 animate__animated animate__fadeIn">
@@ -264,31 +276,31 @@
                 <form id="formSolicitud" onsubmit="app.handleSubmit(event)">
                     <input type="hidden" id="editModeId" value="">
                     <div class="row g-3">
-    <div class="col-md-3"><div class="form-floating"><input type="text" class="form-control" id="local" placeholder="." required><label>Cliente / Local</label></div></div>
-    <div class="col-md-3"><div class="form-floating"><input type="text" class="form-control" id="notaVenta" placeholder="." required><label>Nota de Venta #</label></div></div>
-    <div class="col-md-2"><div class="form-floating"><input type="date" class="form-control" id="fechaReq" placeholder="."><label>Fecha Req.</label></div></div>
-    
-    <div class="col-md-2">
-        <div class="form-floating">
-            <select class="form-select fw-bold text-primary" id="destinoSolicitud">
-                <option value="Planta">🏭 A Planta</option>
-                <option value="Bodega">📦 A Bodega</option>
-                <option value="Despacho">🚚 A Despacho</option>
-            </select>
-            <label>Destino</label>
-        </div>
-    </div>
-    
-    <div class="col-md-2">
-        <div class="form-floating">
-            <select class="form-select fw-bold" id="prioridad">
-                <option value="Normal">Normal</option>
-                <option value="Urgente" class="text-danger fw-bold">🔥 URGENTE</option>
-            </select>
-            <label>Prioridad</label>
-        </div>
-    </div>
-</div>
+                        <div class="col-md-3"><div class="form-floating"><input type="text" class="form-control" id="local" placeholder="." required><label>Cliente / Local</label></div></div>
+                        <div class="col-md-3"><div class="form-floating"><input type="text" class="form-control" id="notaVenta" placeholder="." required><label>Nota de Venta #</label></div></div>
+                        <div class="col-md-2"><div class="form-floating"><input type="date" class="form-control" id="fechaReq" placeholder="."><label>Fecha Req.</label></div></div>
+                        
+                        <div class="col-md-2">
+                            <div class="form-floating">
+                                <select class="form-select fw-bold text-primary" id="destinoSolicitud">
+                                    <option value="Planta">🏭 A Planta</option>
+                                    <option value="Bodega">📦 A Bodega</option>
+                                    <option value="Despacho">🚚 A Despacho</option>
+                                </select>
+                                <label>Destino</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-2">
+                            <div class="form-floating">
+                                <select class="form-select fw-bold" id="prioridad">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Urgente" class="text-danger fw-bold">🔥 URGENTE</option>
+                                </select>
+                                <label>Prioridad</label>
+                            </div>
+                        </div>
+                    </div>
                     
                     <datalist id="catalogOptions"></datalist>
 
@@ -307,6 +319,72 @@
 
         <div id="view-admin-tools" class="role-view hidden mb-4">
             <div class="row g-3">
+                <!-- GESTIÓN DE USUARIOS (SEGURIDAD) -->
+                <div class="col-12">
+                    <div class="card p-4 border-0 shadow-sm glass" style="border-left: 4px solid #3b82f6 !important;">
+                        <h6 class="fw-bold text-primary"><i class="fas fa-users-cog me-2"></i>Gestión de Usuarios y Accesos</h6>
+                        <p class="small text-muted mb-3">Crea cuentas nuevas con correo y contraseña segura, modifica roles o desactiva usuarios al instante.</p>
+                        
+                        <form id="formCreateUser" onsubmit="app.createUser(event)" class="mb-4">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-md-3">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="newUserName" placeholder="." required>
+                                        <label>Nombre visible</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="newUserEmail" placeholder="." required>
+                                        <label>Correo electrónico</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="newUserPass" placeholder="." minlength="6" required>
+                                        <label>Clave (mín. 6)</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-floating">
+                                        <select class="form-select fw-bold" id="newUserRole" required>
+                                            <option value="bodega">Bodega</option>
+                                            <option value="fabricacion">Planta / Fab.</option>
+                                            <option value="operaciones">Operaciones</option>
+                                            <option value="despacho">Despacho</option>
+                                            <option value="visor">Visor</option>
+                                            <option value="admin">Administrador</option>
+                                        </select>
+                                        <label>Rol</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="submit" id="btnCreateUser" class="btn btn-primary w-100 fw-bold" style="height: 58px;">
+                                        <i class="fas fa-user-plus me-1"></i>Crear
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="table-responsive bg-white rounded-3 border p-2">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Correo</th>
+                                        <th>Rol</th>
+                                        <th class="text-center">Estado</th>
+                                        <th class="text-end">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <tr><td colspan="5" class="text-center text-muted small py-3">Cargando usuarios...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="col-md-6">
                     <div class="card p-4 h-100 border-0 shadow-sm glass">
                         <h6 class="fw-bold"><i class="fas fa-database me-2 text-warning"></i>Migrar Historial</h6>
@@ -317,80 +395,80 @@
                         </div>
                     </div>
                 </div>
-<div class="col-12 mt-3">
-    <div class="card p-4 border-0 shadow-sm glass bg-primary text-white">
-        <h6 class="fw-bold"><i class="fas fa-magic me-2"></i>Reparación de Datos Antiguos</h6>
-        <p class="small opacity-75">Si no ves las solicitudes antiguas, presiona este botón para asignarlas todas a Bodega.</p>
-        <button class="btn btn-light text-primary fw-bold w-100 shadow-sm" onclick="app.fixLegacyData()">
-            <i class="fas fa-sync-alt me-2"></i>Asignar Todo a Bodega Central
-        </button>
-    </div>
-</div>
 
-<div class="col-md-6">
-    <div class="card p-4 h-100 border-0 shadow-sm glass">
-        <h6 class="fw-bold"><i class="fas fa-boxes me-2 text-success"></i>Cargar Catálogo</h6>
-        <p class="small text-muted">Actualiza la lista de productos.</p>
-        <div class="d-flex gap-2 mt-auto">
-            <input type="file" id="jsonProdInput" class="d-none" accept=".json" onchange="app.importProducts()">
-            <button class="btn btn-success text-white w-100 fw-bold" onclick="document.getElementById('jsonProdInput').click()">Cargar Inventario</button>
-            <span id="prodCountBadge" class="badge bg-white text-dark border align-self-center">0</span>
-        </div>
-    </div>
-</div>
+                <div class="col-md-6">
+                    <div class="card p-4 h-100 border-0 shadow-sm glass">
+                        <h6 class="fw-bold"><i class="fas fa-boxes me-2 text-success"></i>Cargar Catálogo</h6>
+                        <p class="small text-muted">Actualiza la lista de productos.</p>
+                        <div class="d-flex gap-2 mt-auto">
+                            <input type="file" id="jsonProdInput" class="d-none" accept=".json" onchange="app.importProducts()">
+                            <button class="btn btn-success text-white w-100 fw-bold" onclick="document.getElementById('jsonProdInput').click()">Cargar Inventario</button>
+                            <span id="prodCountBadge" class="badge bg-white text-dark border align-self-center">0</span>
+                        </div>
+                    </div>
+                </div>
 
-<div class="col-12 mt-3">
-    <div class="card p-4 border-0 shadow-sm glass">
-        <h6 class="fw-bold"><i class="fas fa-plus-square me-2 text-primary"></i>Agregar Producto Individual al Catálogo</h6>
-        <p class="small text-muted mb-3">Añade un nuevo repuesto o producto manualmente sin necesidad de cargar un archivo JSON.</p>
-        
-        <form id="formAddProduct" onsubmit="app.addSingleProduct(event)">
-            <div class="row g-2 align-items-center">
-                <div class="col-md-3">
-                    <div class="form-floating">
-                        <input type="text" class="form-control" id="newProdSku" placeholder="." required>
-                        <label>SKU / Código</label>
+                <div class="col-12">
+                    <div class="card p-4 border-0 shadow-sm glass bg-primary text-white">
+                        <h6 class="fw-bold"><i class="fas fa-magic me-2"></i>Reparación de Datos Antiguos</h6>
+                        <p class="small opacity-75">Si no ves las solicitudes antiguas, presiona este botón para asignarlas todas a Bodega.</p>
+                        <button class="btn btn-light text-primary fw-bold w-100 shadow-sm" onclick="app.fixLegacyData()">
+                            <i class="fas fa-sync-alt me-2"></i>Asignar Todo a Bodega Central
+                        </button>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="form-floating">
-                        <input type="text" class="form-control" id="newProdName" placeholder="." required>
-                        <label>Nombre del Producto</label>
+
+                <div class="col-12">
+                    <div class="card p-4 border-0 shadow-sm glass">
+                        <h6 class="fw-bold"><i class="fas fa-plus-square me-2 text-primary"></i>Agregar Producto Individual al Catálogo</h6>
+                        <p class="small text-muted mb-3">Añade un nuevo repuesto o producto manualmente sin necesidad de cargar un archivo JSON.</p>
+                        
+                        <form id="formAddProduct" onsubmit="app.addSingleProduct(event)">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-md-3">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="newProdSku" placeholder="." required>
+                                        <label>SKU / Código</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="newProdName" placeholder="." required>
+                                        <label>Nombre del Producto</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="newProdCat" placeholder="." value="General">
+                                        <label>Categoría</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 h-100">
+                                    <button type="submit" class="btn btn-primary w-100 fw-bold" style="height: 58px;">
+                                        <i class="fas fa-save me-2"></i>Guardar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
-                <div class="col-md-3">
-                    <div class="form-floating">
-                        <input type="text" class="form-control" id="newProdCat" placeholder="." value="General">
-                        <label>Categoría</label>
+
+                <div class="col-12">
+                    <div class="card p-4 border-0 shadow-sm glass" style="border-left: 4px solid #0dcaf0 !important;">
+                        <h6 class="fw-bold"><i class="fas fa-stopwatch me-2 text-info"></i>Reporte de Tiempos de Fabricación</h6>
+                        <p class="small text-muted mb-3">Calcula la demora exacta en Días y Horas desde que se genera la solicitud hasta que se presiona "Finalizar".</p>
+                        <button class="btn btn-info text-white w-100 fw-bold shadow-sm" onclick="app.generarReporteTiempos()">
+                            <i class="fas fa-file-excel me-2"></i>Descargar Excel de Tiempos
+                        </button>
                     </div>
-                </div>
-                <div class="col-md-2 h-100">
-                    <button type="submit" class="btn btn-primary w-100 fw-bold" style="height: 58px;">
-                        <i class="fas fa-save me-2"></i>Guardar
-                    </button>
                 </div>
             </div>
-        </form>
-    </div>
-</div>
-
-<div class="col-12 mt-3">
-    <div class="card p-4 border-0 shadow-sm glass" style="border-left: 4px solid #0dcaf0 !important;">
-        <h6 class="fw-bold"><i class="fas fa-stopwatch me-2 text-info"></i>Reporte de Tiempos de Fabricación</h6>
-        <p class="small text-muted mb-3">Calcula la demora exacta en Días y Horas desde que se genera la solicitud hasta que se presiona "Finalizar".</p>
-        <button class="btn btn-info text-white w-100 fw-bold shadow-sm" onclick="app.generarReporteTiempos()">
-            <i class="fas fa-file-excel me-2"></i>Descargar Excel de Tiempos
-        </button>
-    </div>
-</div>
-
-</div> </div>
+        </div>
         
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-3">
             <h5 class="mb-0 fw-bold text-secondary"><i class="fas fa-list-ul me-2"></i>Listado en Vivo</h5>
             
             <div class="d-flex bg-white p-1 rounded-pill shadow-sm border align-items-center overflow-auto" style="max-width: 100%;">
-                
                 <div class="d-flex align-items-center px-2 border-end">
                     <input type="date" id="dateStart" class="form-control form-control-sm border-0 bg-transparent p-0 text-muted" style="width: 100px; font-size: 0.8rem;" onchange="app.resetPageAndRender()">
                     <span class="text-muted mx-1 small">➜</span>
@@ -408,7 +486,7 @@
                         <option value="bodega">🟠 Pendiente</option>
                         <option value="fabricación">🔵 En Taller</option>
                         <option value="insumo">🟣 Falta Insumo</option> 
-			<option value="espera">🔴 Dudas</option>
+                        <option value="espera">🔴 Dudas</option>
                         <option value="terminado">🟢 Listo</option>
                         <option value="eliminado" class="text-danger fw-bold">🗑️ Papelera</option>
                     </select>
@@ -420,33 +498,46 @@
             </div>
         </div>
 
-<ul class="nav nav-pills nav-fill mb-3 gap-2 p-1 bg-white rounded-pill border shadow-sm" id="tabMenu">
-    <li class="nav-item" id="li-tab-Planta">
-        <button class="nav-link active rounded-pill fw-bold" id="tab-Planta" onclick="app.switchTab('Planta')">
-            <i class="fas fa-industry me-2"></i>A Planta
-        </button>
-    </li>
-    <li class="nav-item" id="li-tab-Bodega">
-        <button class="nav-link rounded-pill fw-bold" id="tab-Bodega" onclick="app.switchTab('Bodega')">
-            <i class="fas fa-boxes me-2"></i>A Bodega
-        </button>
-    </li>
-    <li class="nav-item" id="li-tab-Despacho">
-        <button class="nav-link rounded-pill fw-bold" id="tab-Despacho" onclick="app.switchTab('Despacho')">
-            <i class="fas fa-truck me-2"></i>A Despacho
-        </button>
-    </li>
-</ul>
+        <ul class="nav nav-pills nav-fill mb-3 gap-2 p-1 bg-white rounded-pill border shadow-sm" id="tabMenu">
+            <li class="nav-item" id="li-tab-Planta">
+                <button class="nav-link active rounded-pill fw-bold" id="tab-Planta" onclick="app.switchTab('Planta')">
+                    <i class="fas fa-industry me-2"></i>A Planta
+                </button>
+            </li>
+            <li class="nav-item" id="li-tab-Bodega">
+                <button class="nav-link rounded-pill fw-bold" id="tab-Bodega" onclick="app.switchTab('Bodega')">
+                    <i class="fas fa-boxes me-2"></i>A Bodega
+                </button>
+            </li>
+            <li class="nav-item" id="li-tab-Despacho">
+                <button class="nav-link rounded-pill fw-bold" id="tab-Despacho" onclick="app.switchTab('Despacho')">
+                    <i class="fas fa-truck me-2"></i>A Despacho
+                </button>
+            </li>
+        </ul>
 
-<div id="servicesList"></div>
+        <div id="servicesList"></div>
 
         <div class="pagination-container">
             <button class="btn btn-white border shadow-sm" id="btnPrev" onclick="app.prevPage()"><i class="fas fa-chevron-left"></i></button>
             <span class="page-info" id="pageInfo">Cargando...</span>
             <button class="btn btn-white border shadow-sm" id="btnNext" onclick="app.nextPage()"><i class="fas fa-chevron-right"></i></button>
         </div>
+    </div>
+</div>
 
-<div class="modal fade" id="detailModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content border-0 shadow-lg" style="border-radius: 20px;"><div class="modal-header border-0 pb-0 bg-light rounded-top-4 p-4"><h5 class="modal-title fw-bold text-primary"><i class="fas fa-file-alt me-2"></i>Detalle de Solicitud</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body p-4 bg-light rounded-bottom-4" id="modalBodyContent"></div></div></div></div>
+<!-- MODALES -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-0 pb-0 bg-light rounded-top-4 p-4">
+                <h5 class="modal-title fw-bold text-primary"><i class="fas fa-file-alt me-2"></i>Detalle de Solicitud</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4 bg-light rounded-bottom-4" id="modalBodyContent"></div>
+        </div>
+    </div>
+</div>
 
 <div id="modalVisorFoto">
     <span class="close-visor" onclick="app.cerrarVisorFoto()">&times;</span>
@@ -490,7 +581,7 @@
 </div>
 
 <script>
-    // --- FIREBASE CONFIG (PON TUS DATOS) ---
+    // --- FIREBASE CONFIG ---
     const firebaseConfig = {
       apiKey: "AIzaSyAtui_Q94kUHOB19KdRe-kFqbmiHF-s5vQ",
       authDomain: "bodega-d26a1.firebaseapp.com",
@@ -501,78 +592,167 @@
       appId: "1:13155139668:web:e0764611b5fc298470adc1"
     };
 
-    let db;
-    try { firebase.initializeApp(firebaseConfig); db = firebase.database(); } catch (e) { console.error("Error Firebase", e); }
+    let db, auth;
+    try { 
+        firebase.initializeApp(firebaseConfig); 
+        db = firebase.database(); 
+        auth = firebase.auth();
+    } catch (e) { console.error("Error Firebase", e); }
 
-const USERS = {
-    'bodega': { pass: 'maquipan', role: 'bodega', name: 'Bodega Central' },
-    'planta': { pass: 'maquipan', role: 'fabricacion', name: 'Jefe Planta' },
-    'admin':  { pass: 'admin123', role: 'admin', name: 'Administrador' },
-    'visor':  { pass: 'maquipan', role: 'visor', name: 'Visor Gerencia' },
-    'operaciones': { pass: 'maquipan', role: 'operaciones', name: 'Operaciones' },
-    'despacho': { pass: 'maquipan', role: 'despacho', name: 'Encargado Despacho' }
-};
-// --- 3. APLICACIÓN PRINCIPAL ---
+    // --- APLICACIÓN PRINCIPAL ---
     const app = {
-        data: {}, products: {}, currentUser: null, charts: {},
+        data: {}, products: {}, usersList: {}, currentUser: null, charts: {},
         beepSound: new Audio("https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"),
         
-        // Paginación y Pestañas
         currentPage: 1,
         itemsPerPage: 20,
-        currentTab: 'Planta', // Pestaña por defecto: 'Planta', 'Bodega', 'Despacho'
+        currentTab: 'Planta',
 
         init: function() {
-            const savedUser = sessionStorage.getItem('maquipan_user');
-            if(savedUser && USERS[savedUser]) this.setCurrentUser(savedUser);
-            if(db) {
-                db.ref('solicitudes').on('value', (snap) => {
-                    this.data = snap.val() || {};
-                    if(this.currentUser) { this.renderList(); this.updateStats(); this.checkForAlerts(); this.updateCharts(); }
-                });
-                db.ref('inventario').on('value', (snap) => {
-                    this.products = snap.val() || {};
-                    this.renderCatalog();
+            this.addItemRow();
+            if (!auth || !db) return;
+
+            auth.onAuthStateChanged(async (user) => {
+                if (user) {
+                    try {
+                        const snap = await db.ref('usuarios/' + user.uid).once('value');
+                        const profile = snap.val();
+
+                        if (!profile) {
+                            alert(
+                                "Tu cuenta inició sesión correctamente, pero aún no tiene un rol asignado en la base de datos.\n\n" +
+                                "Si eres el Administrador inicial, agrega este UID en Realtime Database > usuarios:\n\n" +
+                                user.uid
+                            );
+                            return auth.signOut();
+                        }
+
+                        if (profile.active === false) {
+                            alert("Tu cuenta se encuentra desactivada. Contacta al Administrador.");
+                            return auth.signOut();
+                        }
+
+                        this.setCurrentUser({
+                            uid: user.uid,
+                            email: user.email,
+                            name: profile.name || user.email,
+                            role: profile.role || 'visor'
+                        });
+                        this.startListeners();
+                    } catch (err) {
+                        console.error("Error verificando perfil:", err);
+                        alert("No se pudo verificar tu perfil de usuario. Revisa las reglas de Firebase.");
+                        auth.signOut();
+                    }
+                } else {
+                    this.stopListeners();
+                    this.currentUser = null;
+                    this.data = {};
+                    this.products = {};
+                    this.usersList = {};
+                    document.getElementById('loginScreen').classList.remove('hidden');
+                    document.getElementById('mainApp').classList.add('hidden');
+                }
+            });
+        },
+
+        startListeners: function() {
+            this.stopListeners();
+
+            db.ref('solicitudes').on('value', (snap) => {
+                this.data = snap.val() || {};
+                if (this.currentUser) {
+                    this.renderList();
+                    this.updateStats();
+                    this.checkForAlerts();
+                    this.updateCharts();
+                }
+            });
+
+            db.ref('inventario').on('value', (snap) => {
+                this.products = snap.val() || {};
+                this.renderCatalog();
+            });
+
+            if (this.currentUser && this.currentUser.role === 'admin') {
+                db.ref('usuarios').on('value', (snap) => {
+                    this.usersList = snap.val() || {};
+                    this.renderUsersTable();
                 });
             }
-            this.addItemRow();
         },
 
-        // --- AUTENTICACIÓN ---
+        stopListeners: function() {
+            if (!db) return;
+            db.ref('solicitudes').off();
+            db.ref('inventario').off();
+            db.ref('usuarios').off();
+        },
+
+        // --- AUTENTICACIÓN SEGURA ---
         login: function(e) {
             e.preventDefault();
-            const u = document.getElementById('uUser').value.toLowerCase().trim();
-            const p = document.getElementById('uPass').value.trim();
-            if (USERS[u] && USERS[u].pass === p) { sessionStorage.setItem('maquipan_user', u); this.setCurrentUser(u); } 
-            else document.getElementById('loginError').classList.remove('hidden');
-        },
-        logout: function() {
-            sessionStorage.removeItem('maquipan_user'); this.currentUser = null;
-            document.getElementById('loginScreen').classList.remove('hidden');
-            document.getElementById('mainApp').classList.add('hidden');
-            document.getElementById('loginForm').reset();
+            const email = document.getElementById('uUser').value.trim();
+            const pass = document.getElementById('uPass').value.trim();
+            const errEl = document.getElementById('loginError');
+            const btn = document.getElementById('btnLoginSubmit');
+
+            errEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>VERIFICANDO...';
+
+            auth.signInWithEmailAndPassword(email, pass)
+                .then(() => {
+                    btn.disabled = false;
+                    btn.innerText = 'INGRESAR';
+                })
+                .catch((error) => {
+                    btn.disabled = false;
+                    btn.innerText = 'INGRESAR';
+                    let msg = "Correo o contraseña incorrectos";
+                    if (error.code === 'auth/too-many-requests') msg = "Demasiados intentos fallidos. Espera unos minutos.";
+                    if (error.code === 'auth/user-disabled') msg = "Esta cuenta ha sido deshabilitada.";
+                    errEl.innerText = msg;
+                    errEl.classList.remove('hidden');
+                });
         },
 
-setCurrentUser: function(u) {
-            this.currentUser = USERS[u];
+        resetPassword: function(e) {
+            e.preventDefault();
+            let email = document.getElementById('uUser').value.trim();
+            if (!email) {
+                email = prompt("Ingresa tu correo electrónico para enviarte el enlace de recuperación:");
+            }
+            if (!email) return;
+
+            auth.sendPasswordResetEmail(email.trim())
+                .then(() => alert(`✅ Se envió un correo de restablecimiento de contraseña a ${email}. Revisa tu bandeja o spam.`))
+                .catch(err => alert("No se pudo enviar el correo: " + err.message));
+        },
+
+        logout: function() {
+            this.stopListeners();
+            auth.signOut().then(() => {
+                document.getElementById('loginForm').reset();
+            });
+        },
+
+        setCurrentUser: function(profile) {
+            this.currentUser = profile;
             document.getElementById('loginScreen').classList.add('hidden');
             document.getElementById('mainApp').classList.remove('hidden');
             document.getElementById('userDisplay').innerText = this.currentUser.name;
             
-            // 1. Ocultar todas las vistas primero
             document.querySelectorAll('.role-view').forEach(el => el.classList.add('hidden'));
             
-            // 2. MOSTRAR VISTAS
             if (this.currentUser.role === 'bodega' || this.currentUser.role === 'operaciones' || this.currentUser.role === 'admin') {
                 document.getElementById('view-bodega').classList.remove('hidden');
             }
             
-            // El admin además ve sus herramientas de importación/exportación
             if (this.currentUser.role === 'admin') {
                 document.getElementById('view-admin-tools').classList.remove('hidden');
             }
 
-            // --- 3. LÓGICA DE PESTAÑAS ---
             const liPlanta = document.getElementById('li-tab-Planta');
             const liBodega = document.getElementById('li-tab-Bodega');
             const liDespacho = document.getElementById('li-tab-Despacho');
@@ -593,13 +773,125 @@ setCurrentUser: function(u) {
                 this.switchTab('Bodega');
             }
             else {
-                // Admin y Operaciones ven todo
                 this.switchTab('Planta');
             }
             
             this.renderList();
         },
-// --- PROCESAMIENTO DE EVIDENCIAS (FOTOS WEBP) ---
+
+        // --- GESTIÓN DE USUARIOS (SOLO ADMIN) ---
+        createUser: async function(e) {
+            e.preventDefault();
+            if (!this.currentUser || this.currentUser.role !== 'admin') return;
+
+            const name = document.getElementById('newUserName').value.trim();
+            const email = document.getElementById('newUserEmail').value.trim();
+            const pass = document.getElementById('newUserPass').value.trim();
+            const role = document.getElementById('newUserRole').value;
+            const btn = document.getElementById('btnCreateUser');
+
+            if (pass.length < 6) return alert("La contraseña debe tener al menos 6 caracteres.");
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+            try {
+                // Instancia secundaria para no cerrar la sesión actual del Administrador
+                let secondaryApp = firebase.apps.find(a => a.name === 'Secondary');
+                if (!secondaryApp) {
+                    secondaryApp = firebase.initializeApp(firebaseConfig, 'Secondary');
+                }
+                const secondaryAuth = secondaryApp.auth();
+                const cred = await secondaryAuth.createUserWithEmailAndPassword(email, pass);
+                const newUid = cred.user.uid;
+
+                await db.ref('usuarios/' + newUid).set({
+                    name: name,
+                    email: email,
+                    role: role,
+                    active: true,
+                    createdAt: new Date().toISOString()
+                });
+
+                await secondaryAuth.signOut();
+                document.getElementById('formCreateUser').reset();
+                this.showToast(`Usuario creado: ${name}`, 'success');
+            } catch (err) {
+                let msg = err.message;
+                if (err.code === 'auth/email-already-in-use') msg = "Ese correo ya está registrado en Firebase.";
+                alert("Error al crear usuario: " + msg);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-user-plus me-1"></i>Crear';
+            }
+        },
+
+        renderUsersTable: function() {
+            const tbody = document.getElementById('usersTableBody');
+            if (!tbody) return;
+            const entries = Object.entries(this.usersList || {});
+
+            if (!entries.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted small py-3">No hay usuarios registrados.</td></tr>';
+                return;
+            }
+
+            const roles = [
+                { val: 'admin', label: 'Administrador' },
+                { val: 'bodega', label: 'Bodega' },
+                { val: 'fabricacion', label: 'Planta / Fab.' },
+                { val: 'operaciones', label: 'Operaciones' },
+                { val: 'despacho', label: 'Despacho' },
+                { val: 'visor', label: 'Visor' }
+            ];
+
+            tbody.innerHTML = entries.map(([uid, u]) => {
+                const isMe = this.currentUser && uid === this.currentUser.uid;
+                const isActive = u.active !== false;
+                const options = roles.map(r => `<option value="${r.val}" ${u.role === r.val ? 'selected' : ''}>${r.label}</option>`).join('');
+
+                return `
+                    <tr>
+                        <td class="fw-bold small">${u.name || 'Sin nombre'} ${isMe ? '<span class="badge bg-primary ms-1">Tú</span>' : ''}</td>
+                        <td class="small text-muted">${u.email || uid}</td>
+                        <td>
+                            <select class="form-select form-select-sm" style="max-width:150px;" ${isMe ? 'disabled' : ''} onchange="app.updateUserRole('${uid}', this.value)">
+                                ${options}
+                            </select>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge ${isActive ? 'bg-success' : 'bg-danger'}">${isActive ? 'Activo' : 'Bloqueado'}</span>
+                        </td>
+                        <td class="text-end">
+                            ${isMe ? '<span class="text-muted small">--</span>' : `
+                                <button class="btn btn-sm ${isActive ? 'btn-outline-danger' : 'btn-outline-success'}" onclick="app.toggleUserActive('${uid}', ${isActive})" title="${isActive ? 'Desactivar acceso' : 'Reactivar acceso'}">
+                                    <i class="fas ${isActive ? 'fa-user-slash' : 'fa-user-check'}"></i>
+                                </button>
+                            `}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        },
+
+        updateUserRole: function(uid, newRole) {
+            if (!this.currentUser || this.currentUser.role !== 'admin') return;
+            db.ref('usuarios/' + uid).update({ role: newRole })
+                .then(() => this.showToast("Rol actualizado correctamente", "success"))
+                .catch(err => alert("Error al cambiar rol: " + err.message));
+        },
+
+        toggleUserActive: function(uid, currentlyActive) {
+            if (!this.currentUser || this.currentUser.role !== 'admin') return;
+            const actionText = currentlyActive ? "desactivar" : "reactivar";
+            if (!confirm(`¿Seguro que deseas ${actionText} el acceso a este usuario?`)) return;
+
+            db.ref('usuarios/' + uid).update({ active: !currentlyActive })
+                .then(() => this.showToast(currentlyActive ? "Usuario bloqueado" : "Usuario reactivado", "warning"))
+                .catch(err => alert("Error: " + err.message));
+        },
+
+        // --- PROCESAMIENTO DE EVIDENCIAS (FOTOS WEBP) ---
         procesarYComprimirFoto: function(file) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -608,13 +900,12 @@ setCurrentUser: function(u) {
                     img.onload = function() {
                         const canvas = document.createElement('canvas'); 
                         const ctx = canvas.getContext('2d');
-                        const MAX_WIDTH = 800; // Resolución óptima para guías
+                        const MAX_WIDTH = 800;
                         let width = img.width; 
                         let height = img.height;
                         if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
                         canvas.width = width; canvas.height = height;
                         ctx.drawImage(img, 0, 0, width, height);
-                        // Compresión a WebP con 60% de calidad
                         const webpBase64 = canvas.toDataURL('image/webp', 0.6);
                         resolve(webpBase64); 
                     }
@@ -645,11 +936,11 @@ setCurrentUser: function(u) {
                 
                 await db.ref('solicitudes/'+id).update({ fotos: fotos, historial: hist });
                 this.showToast("Evidencia guardada exitosamente", "success");
-                this.viewDetails(id); // Recargar el modal
+                this.viewDetails(id);
             } catch (err) {
                 alert("Error al subir evidencia: " + err.message);
             } finally {
-                event.target.value = ''; // Limpiar el input
+                event.target.value = '';
             }
         },
 
@@ -665,7 +956,7 @@ setCurrentUser: function(u) {
             
             await db.ref('solicitudes/'+id).update({ fotos: item.fotos, historial: hist });
             this.showToast("Evidencia eliminada", "warning");
-            this.viewDetails(id); // Recargar el modal
+            this.viewDetails(id);
         },
 
         abrirVisorFoto: function(src) {
@@ -679,11 +970,10 @@ setCurrentUser: function(u) {
         },
 
         // --- FORMULARIOS Y CATALOGO ---
-renderCatalog: function() {
+        renderCatalog: function() {
             const dl = document.getElementById('catalogOptions'); dl.innerHTML = '';
             const list = Object.values(this.products);
             
-            // Función interna para arreglar textos dañados antiguos
             const fixText = (text) => text ? text.replace(/ÿÿ/g, 'Ó').replace(/Ã‘/g, 'Ñ').replace(/Ã“/g, 'Ó') : '';
 
             document.getElementById('catalogStatus').innerHTML = `<i class="fas fa-check-circle text-success"></i> ${list.length} productos`;
@@ -691,7 +981,7 @@ renderCatalog: function() {
             
             list.forEach(p => { 
                 const o = document.createElement('option'); 
-                o.value = fixText(p.nombre); // Limpiamos el nombre antes de ponerlo en el buscador
+                o.value = fixText(p.nombre);
                 o.innerText = `SKU: ${p.sku}`; 
                 dl.appendChild(o); 
             });
@@ -713,12 +1003,10 @@ renderCatalog: function() {
             });
         },
         
-        // --- GUARDAR SOLICITUD (MEJORADA CON AUDITORÍA) ---
-// --- GUARDAR SOLICITUD (CON DETALLE EXACTO EN OBSERVACIONES) ---
+        // --- GUARDAR SOLICITUD (CON AUDITORÍA) ---
         handleSubmit: function(e) {
             e.preventDefault();
             
-            // 1. Recopilar items del formulario
             const items = [];
             document.querySelectorAll('.item-row').forEach(r => {
                 const desc = r.querySelector('.item-desc').value;
@@ -728,7 +1016,6 @@ renderCatalog: function() {
             });
             if(!items.length) return alert("Faltan items");
 
-            // 2. Datos básicos
             const editId = document.getElementById('editModeId').value;
             const id = editId || Date.now().toString();
             const fechaFull = new Date().toISOString(); 
@@ -740,33 +1027,25 @@ renderCatalog: function() {
             const fechaReq = document.getElementById('fechaReq').value;
             const obs = document.getElementById('observaciones').value;
 
-            // 3. Lógica de Historial y Detección de Cambios
             let historial = [];
             let estadoInicial = "Solicitud enviada"; 
 
             if (editId && this.data[editId]) {
-                // --- MODO EDICIÓN: DETECTAR CAMBIOS DETALLADOS ---
                 const oldItem = this.data[editId];
                 historial = oldItem.historial || [];
                 
                 let cambios = []; 
-
-                // Comparar campos simples
                 if (oldItem.local !== local) cambios.push(`<span class="diff-item">Cliente: ${oldItem.local} ➝ ${local}</span>`);
                 if (oldItem.notaVenta !== notaVenta) cambios.push(`<span class="diff-item">NV: ${oldItem.notaVenta} ➝ ${notaVenta}</span>`);
                 if (oldItem.fechaReq !== fechaReq) cambios.push(`<span class="diff-item">Fecha Req: ${oldItem.fechaReq||'--'} ➝ ${fechaReq}</span>`);
                 if (oldItem.destino !== destino) cambios.push(`<span class="diff-item">Destino: ${oldItem.destino} ➝ ${destino}</span>`);
                 if (oldItem.prioridad !== prioridad) cambios.push(`<span class="diff-item">Prioridad: ${oldItem.prioridad} ➝ <b>${prioridad}</b></span>`);
                 
-                // --- AQUÍ ESTÁ EL CAMBIO PARA LAS OBSERVACIONES ---
                 const oldObs = oldItem.observaciones || '';
                 if (oldObs !== obs) {
-                    // Muestra: Obs: "Texto viejo" ➝ "Texto nuevo"
-                    // Usamos un estilo italic y gris para el texto viejo para que se distinga
                     cambios.push(`<span class="diff-item">Obs: <i class="text-muted">"${oldObs}"</i> ➝ <b>"${obs}"</b></span>`);
                 }
 
-                // Comparar Items 
                 const oldItemsStr = JSON.stringify(oldItem.items);
                 const newItemsStr = JSON.stringify(items);
                 if (oldItemsStr !== newItemsStr) {
@@ -785,7 +1064,6 @@ renderCatalog: function() {
                 });
 
             } else {
-                // --- MODO CREACIÓN ---
                 historial = [{fecha: fechaFull, estado: "Creado", usuario: this.currentUser.name}];
                 if (this.currentUser.role === 'operaciones') {
                     if(destino === 'Planta') estadoInicial = "Solicitud Op. a Planta";
@@ -796,10 +1074,9 @@ renderCatalog: function() {
                 }
             }
 
-            // 4. Guardar en Firebase
             const folio = editId ? this.data[editId].folio : "SOL-" + Math.floor(10000 + Math.random() * 90000);
 
-            db.ref('solicitudes/'+id).update({
+            const payload = {
                 id: id, folio: folio, 
                 fechaSolicitud: editId ? this.data[editId].fechaSolicitud : fechaFull, 
                 fechaReq: fechaReq,
@@ -811,7 +1088,14 @@ renderCatalog: function() {
                 destino: destino,
                 estado: editId ? this.data[editId].estado : estadoInicial, 
                 historial: historial
-            }).then(() => { 
+            };
+
+            if (!editId) {
+                payload.creadorUid = this.currentUser.uid;
+                payload.creadorRole = this.currentUser.role;
+            }
+
+            db.ref('solicitudes/'+id).update(payload).then(() => { 
                 this.cancelEdit(); 
                 this.showToast(editId ? "Modificación Registrada" : "Solicitud Enviada: " + folio); 
             }).catch(err => alert("Error: " + err.message));
@@ -826,7 +1110,6 @@ renderCatalog: function() {
             document.getElementById('fechaReq').value = item.fechaReq || '';
             document.getElementById('prioridad').value = item.prioridad || 'Normal';
             
-            // Cargar destino si existe
             if(document.getElementById('destinoSolicitud') && item.destino) {
                 document.getElementById('destinoSolicitud').value = item.destino;
             }
@@ -836,7 +1119,8 @@ renderCatalog: function() {
             item.items.forEach(i => this.addItemRow(i));
             document.getElementById('submitBtnText').innerHTML = "<i class='fas fa-save me-2'></i>Guardar Cambios";
             document.getElementById('cancelEditBtn').classList.remove('hidden');
-            document.getElementById('detailModal').querySelector('.btn-close').click();
+            const detailClose = document.getElementById('detailModal').querySelector('.btn-close');
+            if (detailClose) detailClose.click();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             this.showToast("Modo Edición Activado", "warning");
         },
@@ -853,7 +1137,6 @@ renderCatalog: function() {
         switchTab: function(tabName) {
             this.currentTab = tabName;
             this.currentPage = 1; 
-            // Feedback visual
             document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active', 'bg-primary', 'text-white'));
             const activeBtn = document.getElementById('tab-'+tabName);
             if(activeBtn) activeBtn.classList.add('active', 'bg-primary', 'text-white');
@@ -880,8 +1163,7 @@ renderCatalog: function() {
             const estDate = document.getElementById('startEstDate').value;
             const comment = document.getElementById('startComment').value;
             
-            // Texto del estado según la pestaña actual
-            let estadoNuevo = "En Proceso"; // Default
+            let estadoNuevo = "En Proceso";
             if (this.currentTab === 'Planta') estadoNuevo = "En Fabricación";
             if (this.currentTab === 'Bodega') estadoNuevo = "En Preparación Bodega";
             if (this.currentTab === 'Despacho') estadoNuevo = "En Preparación Despacho";
@@ -909,8 +1191,8 @@ renderCatalog: function() {
             this.updateStatus(id, 'Entregado', comment);
             bootstrap.Modal.getInstance(document.getElementById('finishModal')).hide();
         },
-	setPendingSupply: function(id) {
-            const obs = prompt("Indique qué insumo falta o detale el problema:");
+        setPendingSupply: function(id) {
+            const obs = prompt("Indique qué insumo falta o detalle el problema:");
             if(obs) {
                 this.updateStatus(id, "Pendiente de Insumo", `Falta insumo: ${obs}`);
             }
@@ -967,14 +1249,13 @@ renderCatalog: function() {
 
         // --- ANALYTICS ---
         toggleAnalytics: function() {
-            const s = document.getElementById('analyticsSection'); s.style.display = s.style.display === 'none' ? 'block' : 'none';
+            const s = document.getElementById('analyticsSection'); s.style.display = s.style.display === 'none' || !s.style.display ? 'block' : 'none';
             if(s.style.display === 'block') this.updateCharts();
         },
         updateCharts: function() {
-            if(!this.data || document.getElementById('analyticsSection').style.display === 'none') return;
+            if(!this.data || document.getElementById('analyticsSection').style.display !== 'block') return;
             const list = Object.values(this.data);
             
-            // 1. Gráfico Estado
             const stats = {Pendiente:0, Taller:0, Dudas:0, Listo:0};
             list.forEach(i => {
                 const s = (i.estado || "").toLowerCase();
@@ -991,9 +1272,8 @@ renderCatalog: function() {
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } 
             });
 
-            // 2. Gráfico Semanal
             const days = {}; [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return d.toISOString().split('T')[0]; }).reverse().forEach(d => days[d] = 0);
-            list.forEach(i => { const d = i.fechaSolicitud.split('T')[0]; if(days[d] !== undefined) days[d]++; });
+            list.forEach(i => { if(i.fechaSolicitud) { const d = i.fechaSolicitud.split('T')[0]; if(days[d] !== undefined) days[d]++; } });
             const ctx2 = document.getElementById('chartWeekly');
             if(this.charts.weekly) this.charts.weekly.destroy();
             this.charts.weekly = new Chart(ctx2, { 
@@ -1002,7 +1282,6 @@ renderCatalog: function() {
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } 
             });
 
-            // 3. Gráfico Productos
             const productCount = {};
             list.forEach(req => { if(req.items) req.items.forEach(item => { const name = item.producto || "Sin Nombre"; productCount[name] = (productCount[name] || 0) + 1; }); });
             const sortedProducts = Object.entries(productCount).sort(([,a], [,b]) => b - a).slice(0, 10);
@@ -1022,13 +1301,11 @@ renderCatalog: function() {
         },
 
         // --- EXPORTAR Y PDF ---
-        // --- EXPORTAR Y PDF ---
         exportToExcel: function() {
             const data = Object.values(this.data).map(i => {
                 const s = (i.estado || "").toLowerCase();
                 let fechaEntregado = "--";
                 
-                // Busca en el historial el momento exacto en que pasó a "Entregado" o "Terminado"
                 if (s.includes('entregado') || s.includes('terminado')) {
                     const histEntrega = (i.historial || []).slice().reverse().find(h => h.estado.toLowerCase().includes('entregado') || h.estado.toLowerCase().includes('terminado'));
                     if (histEntrega) {
@@ -1040,18 +1317,19 @@ renderCatalog: function() {
                     Folio: i.folio || i.id, 
                     Fecha_Solicitud: this.formatDate(i.fechaSolicitud), 
                     Fecha_Requerida: i.fechaReq || '--',
-                    Fecha_Entregado: fechaEntregado, // NUEVA COLUMNA
+                    Fecha_Entregado: fechaEntregado,
                     Destino: i.destino || 'Planta',
                     Local: i.local, 
                     NV: i.notaVenta, 
                     Estado: i.estado, 
                     Prioridad: i.prioridad || 'Normal', 
-                    Items: i.items.map(x => `${x.cantidad}x ${x.producto}`).join(', ') 
+                    Items: (i.items || []).map(x => `${x.cantidad}x ${x.producto}`).join(', ') 
                 };
             });
             const ws = XLSX.utils.json_to_sheet(data); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Solicitudes"); XLSX.writeFile(wb, "Reporte_Maquipan.xlsx");
         },
-generarReporteTiempos: function() {
+
+        generarReporteTiempos: function() {
             if (!this.data) return this.showToast("No hay datos para analizar", "warning");
 
             const statsByProduct = {};
@@ -1060,21 +1338,17 @@ generarReporteTiempos: function() {
             Object.values(this.data).forEach(req => {
                 const s = (req.estado || "").toLowerCase();
                 
-                // Solo evaluamos los que ya pasaron por todo el ciclo (Entregado/Terminado)
                 if (s.includes('entregado') || s.includes('terminado')) {
-                    // Buscar la fecha exacta en la que se cerró
                     const histEntrega = (req.historial || []).slice().reverse().find(h => h.estado.toLowerCase().includes('entregado') || h.estado.toLowerCase().includes('terminado'));
 
                     if (histEntrega && req.fechaSolicitud) {
                         const dStart = new Date(req.fechaSolicitud);
                         const dEnd = new Date(histEntrega.fecha);
                         
-                        // Diferencia en tiempo real
                         const diffMs = Math.abs(dEnd - dStart);
                         const diffDias = diffMs / (1000 * 60 * 60 * 24);
                         const diffHoras = diffMs / (1000 * 60 * 60);
 
-                        // 1. Guardamos el detalle general de la orden
                         detalleOrdenes.push({
                             Folio: req.folio || req.id,
                             Local: req.local,
@@ -1084,7 +1358,6 @@ generarReporteTiempos: function() {
                             'Demora (Horas)': parseFloat(diffHoras.toFixed(1))
                         });
 
-                        // 2. Acumulamos las estadísticas por cada producto dentro de esa orden
                         if (req.items && Array.isArray(req.items)) {
                             req.items.forEach(item => {
                                 const sku = item.sku || 'S/N';
@@ -1105,7 +1378,6 @@ generarReporteTiempos: function() {
 
             if (detalleOrdenes.length === 0) return this.showToast("No hay solicitudes finalizadas para medir.", "warning");
 
-            // Preparamos la hoja 1: Resumen (Promedios matemáticos)
             const resumenData = Object.values(statsByProduct).map(p => ({
                 SKU: p.sku,
                 Producto: p.nombre,
@@ -1114,10 +1386,8 @@ generarReporteTiempos: function() {
                 'Promedio Demora (Horas)': parseFloat((p.totalHoras / p.count).toFixed(1))
             }));
 
-            // Ordenamos el resumen de mayor a menor demora en días
             resumenData.sort((a, b) => b['Promedio Demora (Días)'] - a['Promedio Demora (Días)']);
 
-            // Crear el archivo Excel multi-pestaña usando la librería XLSX
             const wb = XLSX.utils.book_new();
             const wsResumen = XLSX.utils.json_to_sheet(resumenData);
             const wsDetalle = XLSX.utils.json_to_sheet(detalleOrdenes);
@@ -1133,14 +1403,12 @@ generarReporteTiempos: function() {
             const { jsPDF } = window.jspdf; 
             const doc = new jsPDF();
             
-            // --- ENCABEZADO ---
             doc.setFillColor(44, 62, 80); 
             doc.rect(0, 0, 210, 20, 'F');
             doc.setTextColor(255, 255, 255); 
             doc.setFontSize(16); 
             doc.text("COMPROBANTE DE SOLICITUD / ENTREGA", 105, 13, null, null, "center");
             
-            // --- INFORMACIÓN GENERAL (Izquierda) ---
             doc.setTextColor(0, 0, 0); 
             doc.setFontSize(12); 
             doc.setFont("helvetica", "bold");
@@ -1153,7 +1421,6 @@ generarReporteTiempos: function() {
             doc.text(`Estado Actual: ${item.estado || '--'}`, 20, 50);
             doc.text(`Prioridad: ${item.prioridad || 'Normal'}`, 20, 55);
             
-            // --- INFORMACIÓN GENERAL (Derecha) ---
             doc.text(`Folio: ${item.folio || item.id}`, 125, 30); 
             doc.text(`Fecha Solicitud: ${this.formatDate(item.fechaSolicitud)}`, 125, 35); 
             doc.text(`Fecha Requerida: ${item.fechaReq || '--'}`, 125, 40);
@@ -1164,7 +1431,6 @@ generarReporteTiempos: function() {
                 yRight += 5;
             }
 
-            // --- NUEVO: EXTRAER E INCLUIR FECHA DE ENTREGA REAL ---
             const s = (item.estado || "").toLowerCase();
             if (s.includes('entregado') || s.includes('terminado')) {
                 const histEntrega = (item.historial || []).slice().reverse().find(h => h.estado.toLowerCase().includes('entregado') || h.estado.toLowerCase().includes('terminado'));
@@ -1176,7 +1442,6 @@ generarReporteTiempos: function() {
             
             doc.text(`Destino: ${item.destino || 'Planta'}`, 125, yRight);
 
-            // --- OBSERVACIONES GENERALES ---
             let startYTable = 65;
             if (item.observaciones) {
                 doc.setFont("helvetica", "bold");
@@ -1188,7 +1453,6 @@ generarReporteTiempos: function() {
                 startYTable = 70 + (splitObs.length * 5) + 5; 
             }
 
-            // Función para limpiar texto y forzar espacios si no los hay
             const cleanText = (text) => {
                 if (!text) return '';
                 let cleaned = text.toString().replace(/\s+/g, ' ').trim();
@@ -1196,19 +1460,13 @@ generarReporteTiempos: function() {
                 return cleaned;
             };
 
-            // --- 1. TABLA DE PRODUCTOS (BLINDADA) ---
             doc.autoTable({ 
                 startY: startYTable, 
                 head: [['SKU', 'Producto', 'Cant']], 
-                body: item.items.map(i => [i.sku || 'S/N', cleanText(i.producto), i.cantidad]), 
+                body: (item.items || []).map(i => [i.sku || 'S/N', cleanText(i.producto), i.cantidad]), 
                 theme: 'grid', 
                 headStyles: { fillColor: [44, 62, 80], halign: 'center' },
-                styles: { 
-                    fontSize: 8, 
-                    cellPadding: 3, 
-                    overflow: 'linebreak', 
-                    valign: 'middle'
-                }, 
+                styles: { fontSize: 8, cellPadding: 3, overflow: 'linebreak', valign: 'middle' }, 
                 margin: { left: 20, right: 20 }, 
                 tableWidth: 170, 
                 columnStyles: {
@@ -1218,7 +1476,6 @@ generarReporteTiempos: function() {
                 }
             });
 
-            // --- 2. AUDITORÍA Y BITÁCORA ---
             let currentY = doc.lastAutoTable.finalY + 10;
             
             if (item.historial && item.historial.length > 0) {
@@ -1262,7 +1519,6 @@ generarReporteTiempos: function() {
                 currentY += 20; 
             }
 
-            // --- ZONA DE FIRMAS ---
             if (currentY > 260) {
                 doc.addPage();
                 currentY = 40;
@@ -1273,12 +1529,11 @@ generarReporteTiempos: function() {
             doc.line(120, currentY, 190, currentY); 
             doc.text("Firma Responsable", 125, currentY + 5);
             
-            // --- GUARDAR ARCHIVO ---
             doc.save(`Solicitud_${item.folio || item.id}.pdf`);
         },
 
         // --- IMPORTAR / MIGRACIÓN ---
-importRequests: function() { 
+        importRequests: function() { 
             const file = document.getElementById('jsonReqInput').files[0]; if(!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
@@ -1299,7 +1554,6 @@ importRequests: function() {
                     if(c>0) db.ref('solicitudes').update(updates).then(() => this.showToast(`Migradas ${c} solicitudes`));
                 } catch(err) { alert("Error JSON: " + err.message); }
             };
-            // AQUÍ ESTÁ LA MAGIA: Forzamos la lectura en formato latino/Windows
             reader.readAsText(file, 'ISO-8859-1'); 
         },
         
@@ -1326,11 +1580,9 @@ importRequests: function() {
                     db.ref('inventario').update(updates).then(()=>this.showToast(`Cargados ${c} productos`));
                 } catch(err) { alert("Error JSON"); }
             };
-            // AQUÍ ESTÁ LA MAGIA: Forzamos la lectura en formato latino/Windows
             reader.readAsText(file, 'ISO-8859-1');
         },
 
-// --- NUEVO: AGREGAR PRODUCTO INDIVIDUAL ---
         addSingleProduct: function(e) {
             e.preventDefault();
             
@@ -1340,7 +1592,6 @@ importRequests: function() {
 
             if (!sku || !nombre) return alert("El SKU y el Nombre son obligatorios");
 
-            // Firebase no permite ciertos caracteres en las llaves, así que sanitizamos el SKU
             const key = sku.replace(/[.#$/[\]]/g, "-"); 
 
             const newProduct = {
@@ -1357,7 +1608,7 @@ importRequests: function() {
             .then(() => {
                 this.showToast(`Producto agregado: ${nombre}`, 'success');
                 document.getElementById('formAddProduct').reset();
-                document.getElementById('newProdCat').value = "General"; // Restaurar valor por defecto
+                document.getElementById('newProdCat').value = "General";
             })
             .catch(err => alert("Error al guardar el producto: " + err.message));
         },
@@ -1374,18 +1625,15 @@ importRequests: function() {
             badge.classList.remove('active'); bell.classList.remove('bell-shake'); badge.innerText = "0";
 
             if(!this.currentUser) return;
-            // Solo alerta a quien le corresponda
             const rol = this.currentUser.role;
-            if(rol !== 'bodega' && rol !== 'operaciones') return; // Planta usa visualización directa
+            if(rol !== 'bodega' && rol !== 'operaciones') return;
 
             const list = Object.values(this.data || {});
             const alertas = list.filter(i => {
                 if (!i.estado || !i.estado.includes('espera')) return false;
-                // Si es Operaciones: alertas de sus solicitudes
                 const creador = (i.historial && i.historial[0]) ? i.historial[0].usuario : "";
-                if (rol === 'operaciones') return creador.includes('Operaciones');
-                // Si es Bodega: alertas generales (menos lo de Operaciones)
-                if (rol === 'bodega') return !creador.includes('Operaciones');
+                if (rol === 'operaciones') return i.creadorRole === 'operaciones' || creador.includes('Operaciones');
+                if (rol === 'bodega') return i.creadorRole !== 'operaciones' && !creador.includes('Operaciones');
                 return false;
             }).length;
 
@@ -1409,7 +1657,7 @@ importRequests: function() {
             const c = (t) => l.filter(i=>(i.estado||"").toLowerCase().includes(t)).length;
             this.animateValue('kpi-pending', c('bodega')+c('pendiente'));
             this.animateValue('kpi-process', c('fabricación')+c('proceso'));
-            this.animateValue('kpi-waiting', c('espera')+c('duda')+c('insumo')); // Insumo añadido aquí
+            this.animateValue('kpi-waiting', c('espera')+c('duda')+c('insumo'));
             this.animateValue('kpi-done', c('entregado')+c('terminado'));
         },
         formatDate: function(isoString) {
@@ -1427,143 +1675,136 @@ importRequests: function() {
         prevPage: function() { if(this.currentPage > 1) { this.currentPage--; this.renderList(); } },
         nextPage: function() { this.currentPage++; this.renderList(); },
 
-viewDetails: function(id) {
-    const item = this.data[id];
-    
-    // 1. Filas de productos
-    let rows = ""; 
-    if(item.items && Array.isArray(item.items)) {
-        item.items.forEach(i => rows += `<tr class="border-bottom"><td>${i.producto}</td><td>${i.sku||'-'}</td><td class="fw-bold text-end">${i.cantidad}</td></tr>`);
-    }
-    
-    // 2. Chat
-    let chatHtml = '<div class="chat-box">';
-    (item.historial || []).forEach(h => {
-        let css = 'system'; let label = 'Sistema'; let icon = 'fa-info-circle';
-        if(h.usuario && h.usuario.toLowerCase().includes('bodega')) { css='user'; label=h.usuario; icon='fa-user'; }
-        if(h.usuario && (h.usuario.toLowerCase().includes('jefe') || h.usuario.toLowerCase().includes('planta'))) { css='admin'; label=h.usuario; icon='fa-hard-hat'; }
-        if(h.usuario && h.usuario.toLowerCase().includes('admin')) { css='admin'; label=h.usuario; icon='fa-shield-alt'; }
-        
-        chatHtml += `<div class="chat-row mb-2"><div class="d-flex justify-content-between small text-muted px-2 mb-1"><span><i class="fas ${icon}"></i> ${label}</span><span>${this.formatDate(h.fecha)}</span></div><div class="chat-bubble ${css} w-100"><strong>${h.estado}</strong>${h.nota ? '<div class="mt-1 fst-italic border-top pt-1 border-white border-opacity-25">'+h.nota+'</div>' : ''}</div></div>`;
-    });
-    chatHtml += '</div>';
+        viewDetails: function(id) {
+            const item = this.data[id];
+            if (!item) return;
+            
+            let rows = ""; 
+            if(item.items && Array.isArray(item.items)) {
+                item.items.forEach(i => rows += `<tr class="border-bottom"><td>${i.producto}</td><td>${i.sku||'-'}</td><td class="fw-bold text-end">${i.cantidad}</td></tr>`);
+            }
+            
+            let chatHtml = '<div class="chat-box">';
+            (item.historial || []).forEach(h => {
+                let css = 'system'; let label = h.usuario || 'Sistema'; let icon = 'fa-info-circle';
+                if(h.usuario && h.usuario.toLowerCase().includes('bodega')) { css='user'; icon='fa-user'; }
+                if(h.usuario && (h.usuario.toLowerCase().includes('jefe') || h.usuario.toLowerCase().includes('planta'))) { css='admin'; icon='fa-hard-hat'; }
+                if(h.usuario && h.usuario.toLowerCase().includes('admin')) { css='admin'; icon='fa-shield-alt'; }
+                
+                chatHtml += `<div class="chat-row mb-2"><div class="d-flex justify-content-between small text-muted px-2 mb-1"><span><i class="fas ${icon}"></i> ${label}</span><span>${this.formatDate(h.fecha)}</span></div><div class="chat-bubble ${css} w-100"><strong>${h.estado}</strong>${h.nota ? '<div class="mt-1 fst-italic border-top pt-1 border-white border-opacity-25">'+h.nota+'</div>' : ''}</div></div>`;
+            });
+            chatHtml += '</div>';
 
-    // 3. Botones
-    let buttonsHtml = '';
-    if (item.deleted) {
-        if (this.currentUser.role === 'admin' || this.currentUser.role === 'bodega') {
-            buttonsHtml = `<button class="btn-success w-100 mt-3 shadow-lg fw-bold py-2" onclick="app.restoreItem('${id}'); bootstrap.Modal.getInstance(document.getElementById('detailModal')).hide();"><i class="fas fa-trash-restore me-2"></i>RESTAURAR SOLICITUD</button>`;
-        }
-    } else {
-        if((this.currentUser.role==='bodega' || this.currentUser.role==='operaciones') && item.estado.includes('espera')) {
-            buttonsHtml += `<button class="btn-warning w-100 mt-3 shadow-sm fw-bold" onclick="app.replyInfo('${id}')"><i class="fas fa-reply me-2"></i>Responder Solicitud</button>`;
-        }
-        buttonsHtml += `<button class="btn btn-sm btn-outline-danger mt-3 w-100" onclick="app.generatePDF(app.data['${id}'])"><i class="fas fa-file-pdf me-2"></i>Descargar Comprobante PDF</button>`;
-    }
-    
-    const deletedBanner = item.deleted ? '<div class="alert alert-danger fw-bold text-center mb-3 shadow-sm"><i class="fas fa-trash-alt me-2"></i> ESTA SOLICITUD ESTÁ EN LA PAPELERA</div>' : '';
+            let buttonsHtml = '';
+            if (item.deleted) {
+                if (this.currentUser.role === 'admin' || this.currentUser.role === 'bodega') {
+                    buttonsHtml = `<button class="btn btn-success w-100 mt-3 shadow-lg fw-bold py-2" onclick="app.restoreItem('${id}'); bootstrap.Modal.getInstance(document.getElementById('detailModal')).hide();"><i class="fas fa-trash-restore me-2"></i>RESTAURAR SOLICITUD</button>`;
+                }
+            } else {
+                if((this.currentUser.role==='bodega' || this.currentUser.role==='operaciones') && (item.estado||'').includes('espera')) {
+                    buttonsHtml += `<button class="btn btn-warning w-100 mt-3 shadow-sm fw-bold" onclick="app.replyInfo('${id}')"><i class="fas fa-reply me-2"></i>Responder Solicitud</button>`;
+                }
+                buttonsHtml += `<button class="btn btn-sm btn-outline-danger mt-3 w-100" onclick="app.generatePDF(app.data['${id}'])"><i class="fas fa-file-pdf me-2"></i>Descargar Comprobante PDF</button>`;
+            }
+            
+            const deletedBanner = item.deleted ? '<div class="alert alert-danger fw-bold text-center mb-3 shadow-sm"><i class="fas fa-trash-alt me-2"></i> ESTA SOLICITUD ESTÁ EN LA PAPELERA</div>' : '';
 
-    // --- OBSERVACIONES (Ahora solo hay uno de estos) ---
-    const obsHtml = item.observaciones 
-        ? `<div class="alert alert-secondary border-0 bg-opacity-10 p-3 rounded-3 mb-3">
-             <h6 class="fw-bold small text-dark mb-1"><i class="fas fa-comment-dots me-2"></i>Observaciones:</h6>
-             <p class="mb-0 small fst-italic text-muted">${item.observaciones}</p>
-           </div>` 
-        : '';
-
-    // --- CONTROL DE ESTADO PARA ADMIN ---
-    let statusDisplay = `<span class="badge bg-dark">${item.estado}</span>`;
-    if (this.currentUser.role === 'admin' && !item.deleted) {
-        // Se agregó "Pendiente de Insumo" al array
-        const estados = ["Solicitud enviada", "En Fabricación", "En Preparación Bodega", "En Preparación Despacho", "Pendiente de Insumo", "En espera de información", "Terminado", "Entregado"];
-        let options = estados.map(e => `<option value="${e}" ${item.estado === e ? 'selected' : ''}>${e}</option>`).join('');
-        statusDisplay = `
-            <div class="input-group input-group-sm justify-content-end" style="width: 240px;">
-                <select id="adminStatusSelect" class="form-select form-select-sm fw-bold text-primary border-primary">${options}</select>
-                <button class="btn btn-primary" onclick="app.forceStatusChange('${id}')" title="Guardar Estado"><i class="fas fa-save"></i></button>
-            </div>`;
-    }
-
-    // --- NUEVO: MOSTRAR FECHA REAL DE ENTREGA ---
-    let entregaDetalle = '';
-    if (item.estado.toLowerCase().includes('entregado') || item.estado.toLowerCase().includes('terminado')) {
-        // Busca en el historial el momento exacto en que pasó a "Entregado" o "Terminado"
-        const histEntrega = (item.historial || []).slice().reverse().find(h => h.estado.toLowerCase().includes('entregado') || h.estado.toLowerCase().includes('terminado'));
-        if (histEntrega) {
-            entregaDetalle = `<div class="alert alert-success mt-2 py-2 mb-0 border-0 text-start small"><i class="fas fa-calendar-check me-2"></i><strong>Entregado el:</strong> ${this.formatDate(histEntrega.fecha)}</div>`;
-        }
-    }
-
-    // --- RENDERIZAR PANEL DE EVIDENCIAS FOTOGRÁFICAS ---
-    let fotosHtml = '';
-    if (item.fotos && item.fotos.length > 0) {
-        item.fotos.forEach((foto, idx) => {
-            let btnEliminar = (this.currentUser.role === 'admin' || this.currentUser.role === 'bodega') 
-                ? `<button class="btn-eliminar-foto" onclick="app.eliminarEvidencia('${id}', ${idx})" title="Eliminar foto">✕</button>` 
+            const obsHtml = item.observaciones 
+                ? `<div class="alert alert-secondary border-0 bg-opacity-10 p-3 rounded-3 mb-3">
+                     <h6 class="fw-bold small text-dark mb-1"><i class="fas fa-comment-dots me-2"></i>Observaciones:</h6>
+                     <p class="mb-0 small fst-italic text-muted">${item.observaciones}</p>
+                   </div>` 
                 : '';
-            fotosHtml += `
-            <div class="foto-wrapper">
-                <img src="${foto}" onclick="app.abrirVisorFoto('${foto}')" title="Clic para ampliar">
-                ${btnEliminar}
-            </div>`;
-        });
-    } else {
-        fotosHtml = '<p class="text-muted small w-100 text-center mb-0 fst-italic">Sin registro fotográfico.</p>';
-    }
 
-    let uploadBtnHtml = '';
-    if ((!item.fotos || item.fotos.length < 2) && !item.deleted) {
-        uploadBtnHtml = `
-        <label class="btn btn-sm btn-outline-primary w-100 mt-2" style="border-style: dashed; cursor: pointer;">
-            <i class="fas fa-camera me-2"></i>Añadir Guía Firmada o Equipo (${item.fotos ? item.fotos.length : 0}/2)
-            <input type="file" accept="image/*" capture="environment" class="d-none" onchange="app.subirEvidencia(event, '${id}')">
-        </label>`;
-    }
+            let statusDisplay = `<span class="badge bg-dark">${item.estado}</span>`;
+            if (this.currentUser.role === 'admin' && !item.deleted) {
+                const estados = ["Solicitud enviada", "En Fabricación", "En Preparación Bodega", "En Preparación Despacho", "Pendiente de Insumo", "En espera de información", "Terminado", "Entregado"];
+                let options = estados.map(e => `<option value="${e}" ${item.estado === e ? 'selected' : ''}>${e}</option>`).join('');
+                statusDisplay = `
+                    <div class="input-group input-group-sm justify-content-end" style="width: 240px;">
+                        <select id="adminStatusSelect" class="form-select form-select-sm fw-bold text-primary border-primary">${options}</select>
+                        <button class="btn btn-primary" onclick="app.forceStatusChange('${id}')" title="Guardar Estado"><i class="fas fa-save"></i></button>
+                    </div>`;
+            }
 
-    const panelEvidencias = `
-        <div class="bg-light p-3 rounded mb-3 shadow-sm border">
-            <h6 class="small text-muted fw-bold border-bottom pb-2 mb-2"><i class="fas fa-camera-retro me-2"></i>EVIDENCIA DE ENTREGA</h6>
-            <div class="foto-equipo-container">${fotosHtml}</div>
-            ${uploadBtnHtml}
-        </div>`;
+            let entregaDetalle = '';
+            if ((item.estado||'').toLowerCase().includes('entregado') || (item.estado||'').toLowerCase().includes('terminado')) {
+                const histEntrega = (item.historial || []).slice().reverse().find(h => h.estado.toLowerCase().includes('entregado') || h.estado.toLowerCase().includes('terminado'));
+                if (histEntrega) {
+                    entregaDetalle = `<div class="alert alert-success mt-2 py-2 mb-0 border-0 text-start small"><i class="fas fa-calendar-check me-2"></i><strong>Entregado el:</strong> ${this.formatDate(histEntrega.fecha)}</div>`;
+                }
+            }
 
-    // Renderizar Modal Completo
-    document.getElementById('modalBodyContent').innerHTML=`
-        ${deletedBanner}
-        <div class="row mb-3">
-            <div class="col-6"><h4 class="mb-0 fw-bold">${item.local}</h4><small class="text-muted">Cliente</small></div>
-            <div class="col-6 text-end"><h4 class="mb-0 text-primary fw-bold">#${item.notaVenta}</h4><small class="text-muted">Nota Venta</small></div>
-        </div>
-        <div class="bg-light p-3 rounded mb-3 d-flex justify-content-between align-items-center shadow-sm border">
-            <div><small class="text-muted d-block">FOLIO INTERNO</small><span class="fs-5 fw-bold text-dark">${item.folio||'S/N'}</span></div>
-            <div class="text-end">
-                <span class="badge ${item.prioridad==='Urgente'?'bg-danger':'bg-info'} mb-1">${item.prioridad||'Normal'}</span><br>
-                ${statusDisplay}
-		${entregaDetalle}
-            </div>
-        </div>
-        <h6 class="small text-muted fw-bold border-bottom pb-2 mb-3">DESTINO: <span class="text-primary">${item.destino || 'Planta'}</span></h6>
-        ${obsHtml} 
-        <div class="table-responsive mb-4" style="max-height:150px; overflow-y:auto;">
-            <table class="table table-sm table-hover mb-0"><thead class="table-light sticky-top"><tr><th>Producto</th><th>SKU</th><th class="text-end">Cant.</th></tr></thead><tbody>${rows}</tbody></table>
-        </div>
-        ${panelEvidencias}
-        <h6 class="small text-muted fw-bold border-bottom pb-2 mb-3">AUDITORÍA Y BITÁCORA</h6>${chatHtml}${buttonsHtml}`;
-    
-    new bootstrap.Modal(document.getElementById('detailModal')).show();
-},
+            let fotosHtml = '';
+            if (item.fotos && item.fotos.length > 0) {
+                item.fotos.forEach((foto, idx) => {
+                    let btnEliminar = (this.currentUser.role === 'admin' || this.currentUser.role === 'bodega') 
+                        ? `<button class="btn-eliminar-foto" onclick="app.eliminarEvidencia('${id}', ${idx})" title="Eliminar foto">✕</button>` 
+                        : '';
+                    fotosHtml += `
+                    <div class="foto-wrapper">
+                        <img src="${foto}" onclick="app.abrirVisorFoto('${foto}')" title="Clic para ampliar">
+                        ${btnEliminar}
+                    </div>`;
+                });
+            } else {
+                fotosHtml = '<p class="text-muted small w-100 text-center mb-0 fst-italic">Sin registro fotográfico.</p>';
+            }
 
-forceStatusChange: function(id) {
-    const newVal = document.getElementById('adminStatusSelect').value;
-    if(confirm(`¿Como ADMIN, deseas forzar el estado a: "${newVal}"?`)) {
-        this.updateStatus(id, newVal, "Cambio manual forzado por Administrador");
-        this.showToast("Estado actualizado por Admin");
-        setTimeout(() => this.viewDetails(id), 500);
-    }
-},
+            let uploadBtnHtml = '';
+            if ((!item.fotos || item.fotos.length < 2) && !item.deleted && this.currentUser.role !== 'visor') {
+                uploadBtnHtml = `
+                <label class="btn btn-sm btn-outline-primary w-100 mt-2" style="border-style: dashed; cursor: pointer;">
+                    <i class="fas fa-camera me-2"></i>Añadir Guía Firmada o Equipo (${item.fotos ? item.fotos.length : 0}/2)
+                    <input type="file" accept="image/*" capture="environment" class="d-none" onchange="app.subirEvidencia(event, '${id}')">
+                </label>`;
+            }
+
+            const panelEvidencias = `
+                <div class="bg-light p-3 rounded mb-3 shadow-sm border">
+                    <h6 class="small text-muted fw-bold border-bottom pb-2 mb-2"><i class="fas fa-camera-retro me-2"></i>EVIDENCIA DE ENTREGA</h6>
+                    <div class="foto-equipo-container">${fotosHtml}</div>
+                    ${uploadBtnHtml}
+                </div>`;
+
+            document.getElementById('modalBodyContent').innerHTML=`
+                ${deletedBanner}
+                <div class="row mb-3">
+                    <div class="col-6"><h4 class="mb-0 fw-bold">${item.local}</h4><small class="text-muted">Cliente</small></div>
+                    <div class="col-6 text-end"><h4 class="mb-0 text-primary fw-bold">#${item.notaVenta}</h4><small class="text-muted">Nota Venta</small></div>
+                </div>
+                <div class="bg-light p-3 rounded mb-3 d-flex justify-content-between align-items-center shadow-sm border">
+                    <div><small class="text-muted d-block">FOLIO INTERNO</small><span class="fs-5 fw-bold text-dark">${item.folio||'S/N'}</span></div>
+                    <div class="text-end">
+                        <span class="badge ${item.prioridad==='Urgente'?'bg-danger':'bg-info'} mb-1">${item.prioridad||'Normal'}</span><br>
+                        ${statusDisplay}
+                        ${entregaDetalle}
+                    </div>
+                </div>
+                <h6 class="small text-muted fw-bold border-bottom pb-2 mb-3">DESTINO: <span class="text-primary">${item.destino || 'Planta'}</span></h6>
+                ${obsHtml} 
+                <div class="table-responsive mb-4" style="max-height:150px; overflow-y:auto;">
+                    <table class="table table-sm table-hover mb-0"><thead class="table-light sticky-top"><tr><th>Producto</th><th>SKU</th><th class="text-end">Cant.</th></tr></thead><tbody>${rows}</tbody></table>
+                </div>
+                ${panelEvidencias}
+                <h6 class="small text-muted fw-bold border-bottom pb-2 mb-3">AUDITORÍA Y BITÁCORA</h6>${chatHtml}${buttonsHtml}`;
+            
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('detailModal')).show();
+        },
+
+        forceStatusChange: function(id) {
+            const newVal = document.getElementById('adminStatusSelect').value;
+            if(confirm(`¿Como ADMIN, deseas forzar el estado a: "${newVal}"?`)) {
+                this.updateStatus(id, newVal, "Cambio manual forzado por Administrador");
+                this.showToast("Estado actualizado por Admin");
+                setTimeout(() => this.viewDetails(id), 500);
+            }
+        },
 
         renderList: function() {
-            const container = document.getElementById('servicesList'); if(!this.data) return;
+            const container = document.getElementById('servicesList'); 
+            if(!this.data || !this.currentUser) return;
+
             const search = document.getElementById('searchInput').value.toLowerCase();
             const filter = document.getElementById('statusFilter').value.toLowerCase();
             const dateStart = document.getElementById('dateStart').value;
@@ -1571,24 +1812,21 @@ forceStatusChange: function(id) {
 
             container.innerHTML = '';
             
-            // Ordenar por ID descendente
             let list = Object.values(this.data).sort((a,b) => (b.id||0) - (a.id||0));
             
-            // 1. FILTRADO (Aquí definimos 'creador' para saber QUÉ mostrar)
             list = list.filter(i => {
                 const creador = (i.historial && i.historial.length > 0) ? i.historial[0].usuario : "Desconocido";
                 const destinoItem = i.destino || "Planta"; 
 
-                // --- PERMISOS DE VISUALIZACIÓN ---
-                if (this.currentUser.role === 'admin') { /* Ve todo */ }
+                if (this.currentUser.role === 'admin' || this.currentUser.role === 'visor') { /* Ve todo */ }
                 
                 else if (this.currentUser.role === 'operaciones') {
-                    const loCreeYo = creador.includes('Operaciones');
+                    const loCreeYo = (i.creadorUid === this.currentUser.uid) || (i.creadorRole === 'operaciones') || creador.includes('Operaciones');
                     if (!loCreeYo) return false; 
                 }
 
                 else if (this.currentUser.role === 'bodega') {
-                    const loCreeYo = creador.includes('Bodega');
+                    const loCreeYo = (i.creadorUid === this.currentUser.uid) || (i.creadorRole === 'bodega') || creador.includes('Bodega');
                     const esParaMi = (destinoItem === 'Bodega');
                     if (!loCreeYo && !esParaMi) return false;
                 }
@@ -1601,16 +1839,14 @@ forceStatusChange: function(id) {
                     if (destinoItem !== 'Despacho') return false;
                 }
 
-                // --- PESTAÑA VISUAL ---
                 if (destinoItem !== this.currentTab) return false;
 
-                // --- FILTROS COMUNES ---
                 const isDeleted = i.deleted === true;
                 if(filter === 'eliminado') { if(!isDeleted) return false; } 
                 else { if(isDeleted) return false; }
 
                 const txt = `${i.local} ${i.notaVenta} ${i.estado} ${i.folio||''}`.toLowerCase();
-                const fechaItem = i.fechaSolicitud.split('T')[0];
+                const fechaItem = (i.fechaSolicitud || "").split('T')[0];
                 
                 if(dateStart && fechaItem < dateStart) return false;
                 if(dateEnd && fechaItem > dateEnd) return false;
@@ -1624,7 +1860,6 @@ forceStatusChange: function(id) {
                 return txt.includes(search) && statusMatch;
             });
             
-            // PAGINACIÓN
             const totalItems = list.length;
             const totalPages = Math.ceil(totalItems / this.itemsPerPage);
             if (this.currentPage < 1) this.currentPage = 1;
@@ -1634,33 +1869,34 @@ forceStatusChange: function(id) {
             const end = start + this.itemsPerPage;
             const pageItems = list.slice(start, end);
 
-            if(!totalItems) return container.innerHTML = '<div class="text-center py-5 text-muted opacity-50"><i class="fas fa-inbox fa-3x mb-3"></i><p>No tienes solicitudes en esta sección</p></div>';
+            if(!totalItems) {
+                document.getElementById('pageInfo').innerText = 'Página 0 de 0';
+                document.getElementById('btnPrev').disabled = true;
+                document.getElementById('btnNext').disabled = true;
+                return container.innerHTML = '<div class="text-center py-5 text-muted opacity-50"><i class="fas fa-inbox fa-3x mb-3"></i><p>No tienes solicitudes en esta sección</p></div>';
+            }
             
             const today = new Date().toISOString().split('T')[0];
 
-            // 2. DIBUJADO
             pageItems.forEach((item, index) => {
-                
-                // CREADOR
                 const creador = (item.historial && item.historial.length > 0) ? item.historial[0].usuario : "Desconocido";
 
-		let strip='strip-pendiente', badge='bg-st-pendiente', icon='<i class="far fa-clock"></i>';
-            const s = (item.estado||"").toLowerCase();
+                let strip='strip-pendiente', badge='bg-st-pendiente', icon='<i class="far fa-clock"></i>';
+                const s = (item.estado||"").toLowerCase();
 
-            if(s.includes('fabricación')||s.includes('proceso')||s.includes('prepara')||s.includes('taller')) { 
-                strip='strip-proceso'; badge='bg-st-proceso'; icon='<i class="fas fa-hammer"></i>'; 
-            }
-            if(s.includes('espera')||s.includes('duda')) { 
-                strip='strip-espera'; badge='bg-st-espera'; icon='<i class="fas fa-exclamation-triangle"></i>'; 
-            }
-            // NUEVO ESTADO: INSUMO
-            if(s.includes('insumo')) { 
-                strip='strip-insumo'; badge='bg-st-insumo'; icon='<i class="fas fa-box-open"></i>'; 
-            }
-            if(s.includes('terminado')||s.includes('entregado')||s.includes('listo')) { 
-                strip='strip-terminado'; badge='bg-st-terminado'; icon='<i class="fas fa-check"></i>'; 
-            }
-            if(item.deleted) { strip='bg-secondary'; badge='bg-secondary'; icon='<i class="fas fa-trash"></i>'; }
+                if(s.includes('fabricación')||s.includes('proceso')||s.includes('prepara')||s.includes('taller')) { 
+                    strip='strip-proceso'; badge='bg-st-proceso'; icon='<i class="fas fa-hammer"></i>'; 
+                }
+                if(s.includes('espera')||s.includes('duda')) { 
+                    strip='strip-espera'; badge='bg-st-espera'; icon='<i class="fas fa-exclamation-triangle"></i>'; 
+                }
+                if(s.includes('insumo')) { 
+                    strip='strip-insumo'; badge='bg-st-insumo'; icon='<i class="fas fa-box-open"></i>'; 
+                }
+                if(s.includes('terminado')||s.includes('entregado')||s.includes('listo')) { 
+                    strip='strip-terminado'; badge='bg-st-terminado'; icon='<i class="fas fa-check"></i>'; 
+                }
+                if(item.deleted) { strip='bg-secondary'; badge='bg-secondary'; icon='<i class="fas fa-trash"></i>'; }
 
                 let urgentClass = (item.prioridad === 'Urgente' && !s.includes('entregado') && !item.deleted) ? 'card-urgente' : '';
                 let urgentBadge = (item.prioridad === 'Urgente') ? '<span class="priority-badge">🔥 URGENTE</span>' : '';
@@ -1669,7 +1905,6 @@ forceStatusChange: function(id) {
                     urgentClass = 'card-atrasado'; atrasadoBadge = '<span class="badge-atrasado">🚨 ATRASADO</span>'; 
                 }
 
-                // LÓGICA DE BOTONES
                 let btns = `<button class="btn-icon btn-view" onclick="app.viewDetails('${item.id}')"><i class="fas fa-eye"></i></button>`;
 
                 if (item.deleted) {
@@ -1684,55 +1919,56 @@ forceStatusChange: function(id) {
                     if (this.currentUser.role === 'despacho' && this.currentTab === 'Despacho') esMiArea = true;
 
                     if (esMiArea) {
-                    if(s.includes('pendiente') || s.includes('solicitud') || s.includes('enviada') || s.includes('espera')) {
-                        btns += `<button class="btn-icon btn-play ms-1" onclick="app.openStartModal('${item.id}')" title="Iniciar"><i class="fas fa-play"></i></button>`;
-                    } else if(s.includes('fabric') || s.includes('proceso') || s.includes('prepara') || s.includes('insumo')) {
-                        btns += `<button class="btn-icon ms-1" style="background-color: #10b981; color: white;" onclick="app.openFinishModal('${item.id}')" title="Finalizar"><i class="fas fa-check"></i></button>`;
+                        if(s.includes('pendiente') || s.includes('solicitud') || s.includes('enviada') || s.includes('espera')) {
+                            btns += `<button class="btn-icon btn-play ms-1" onclick="app.openStartModal('${item.id}')" title="Iniciar"><i class="fas fa-play"></i></button>`;
+                        } else if(s.includes('fabric') || s.includes('proceso') || s.includes('prepara') || s.includes('insumo')) {
+                            btns += `<button class="btn-icon ms-1" style="background-color: #10b981; color: white;" onclick="app.openFinishModal('${item.id}')" title="Finalizar"><i class="fas fa-check"></i></button>`;
+                        }
+
+                        if(!s.includes('entregado') && !s.includes('terminado') && !s.includes('insumo')) {
+                            btns += `<button class="btn-icon ms-1" style="background:#8b5cf6; color:white;" onclick="app.setPendingSupply('${item.id}')" title="Falta Insumo"><i class="fas fa-box-open"></i></button>`;
+                        }
+
+                        if(!s.includes('entregado') && !s.includes('terminado')) {
+                            btns += `<button class="btn-icon btn-warn ms-1" onclick="app.askInfo('${item.id}')" title="Duda"><i class="fas fa-question"></i></button>`;
+                        }
                     }
 
-                    // NUEVO BOTÓN: PENDIENTE DE INSUMO
-                    if(!s.includes('entregado') && !s.includes('terminado') && !s.includes('insumo')) {
-                        btns += `<button class="btn-icon ms-1" style="background:#8b5cf6; color:white;" onclick="app.setPendingSupply('${item.id}')" title="Falta Insumo"><i class="fas fa-box-open"></i></button>`;
-                    }
+                    const soyCreador = (item.creadorUid && item.creadorUid === this.currentUser.uid)
+                        || creador.includes(this.currentUser.name)
+                        || (this.currentUser.role === 'operaciones' && (item.creadorRole === 'operaciones' || creador.includes('Operaciones')))
+                        || (this.currentUser.role === 'bodega' && (item.creadorRole === 'bodega' || creador.includes('Bodega')));
 
-                    if(!s.includes('entregado') && !s.includes('terminado')) {
-                        btns += `<button class="btn-icon btn-warn ms-1" onclick="app.askInfo('${item.id}')" title="Duda"><i class="fas fa-question"></i></button>`;
+                    if (this.currentUser.role === 'admin' || (soyCreador && !s.includes('proceso') && !s.includes('entregado'))) {
+                        btns += `<button class="btn-icon btn-edit ms-1" onclick="app.loadForEdit('${item.id}')"><i class="fas fa-pen"></i></button>`;
+                        btns += `<button class="btn-icon btn-del ms-1" onclick="app.deleteCloud('${item.id}')"><i class="fas fa-trash"></i></button>`;
                     }
                 }
 
-                const soyCreador = creador.includes(this.currentUser.name) || (this.currentUser.role === 'operaciones' && creador.includes('Operaciones'));
+                let itemsHtml = item.items && item.items.length ? `<div class="svc-item-list"><span class="badge bg-dark rounded-pill">${item.items[0].cantidad}</span> ${item.items[0].producto}</div>` : '';
+                if(item.items && item.items.length > 1) itemsHtml += `<small class="text-muted">+${item.items.length-1} más...</small>`;
 
-                if (this.currentUser.role === 'admin' || (soyCreador && !s.includes('proceso') && !s.includes('entregado'))) {
-                    btns += `<button class="btn-icon btn-edit ms-1" onclick="app.loadForEdit('${item.id}')"><i class="fas fa-pen"></i></button>`;
-                    btns += `<button class="btn-icon btn-del ms-1" onclick="app.deleteCloud('${item.id}')"><i class="fas fa-trash"></i></button>`;
+                let entregaHtml = item.fechaEntregaEstimada ? `<div class="text-primary small mt-1"><i class="fas fa-shipping-fast"></i> Est: ${item.fechaEntregaEstimada}</div>` : '';
+
+                if (s.includes('entregado') || s.includes('terminado')) {
+                    const histEntrega = (item.historial || []).slice().reverse().find(h => h.estado.toLowerCase().includes('entregado') || h.estado.toLowerCase().includes('terminado'));
+                    if (histEntrega) {
+                        entregaHtml = `<div class="text-success small mt-1 fw-bold"><i class="fas fa-calendar-check"></i> Entregado: ${this.formatDate(histEntrega.fecha).split(' ')[0]}</div>`;
+                    }
                 }
-            }
+                
+                const delay = index * 0.05; 
+                container.innerHTML += `<div class="service-card glass ${urgentClass}" style="animation-delay: ${delay}s"><div class="status-strip ${strip}"></div><div class="service-content"><div class="col-id"><div class="date-display">${this.formatDate(item.fechaSolicitud).split(' ')[0]}</div><span class="folio-tag">${item.folio || 'S/N'}</span>${urgentBadge}${atrasadoBadge}<br><span class="badge bg-light text-dark border mt-1">NV-${item.notaVenta}</span></div><div class="col-main"><div class="fw-bold">${item.local}</div><div class="text-muted small">Req: ${item.fechaReq||'--'}</div>${entregaHtml}</div><div class="col-items">${itemsHtml}</div><div class="col-actions"><span class="status-badge ${badge}">${icon} ${item.estado}</span><div class="mt-2">${btns}</div></div></div></div>`;
+            });
 
-            let itemsHtml = item.items && item.items.length ? `<div class="svc-item-list"><span class="badge bg-dark rounded-pill">${item.items[0].cantidad}</span> ${item.items[0].producto}</div>` : '';
-            if(item.items && item.items.length > 1) itemsHtml += `<small class="text-muted">+${item.items.length-1} más...</small>`;
+            document.getElementById('pageInfo').innerText = `Página ${this.currentPage} de ${totalPages}`;
+            document.getElementById('btnPrev').disabled = this.currentPage <= 1;
+            document.getElementById('btnNext').disabled = this.currentPage >= totalPages;
+        }
+    };
 
-            // NUEVA LÓGICA DE FECHA DE ENTREGA
-            let entregaHtml = item.fechaEntregaEstimada ? `<div class="text-primary small mt-1"><i class="fas fa-shipping-fast"></i> Est: ${item.fechaEntregaEstimada}</div>` : '';
-
-            if (s.includes('entregado') || s.includes('terminado')) {
-                const histEntrega = (item.historial || []).slice().reverse().find(h => h.estado.toLowerCase().includes('entregado') || h.estado.toLowerCase().includes('terminado'));
-                if (histEntrega) {
-                    entregaHtml = `<div class="text-success small mt-1 fw-bold"><i class="fas fa-calendar-check"></i> Entregado: ${this.formatDate(histEntrega.fecha).split(' ')[0]}</div>`;
-                }
-            }
-            
-            const delay = index * 0.05; 
-            container.innerHTML += `<div class="service-card glass ${urgentClass}" style="animation-delay: ${delay}s"><div class="status-strip ${strip}"></div><div class="service-content"><div class="col-id"><div class="date-display">${this.formatDate(item.fechaSolicitud).split(' ')[0]}</div><span class="folio-tag">${item.folio || 'S/N'}</span>${urgentBadge}${atrasadoBadge}<br><span class="badge bg-light text-dark border mt-1">NV-${item.notaVenta}</span></div><div class="col-main"><div class="fw-bold">${item.local}</div><div class="text-muted small">Req: ${item.fechaReq||'--'}</div>${entregaHtml}</div><div class="col-items">${itemsHtml}</div><div class="col-actions"><span class="status-badge ${badge}">${icon} ${item.estado}</span><div class="mt-2">${btns}</div></div></div></div>`;
-        });
-
-        document.getElementById('pageInfo').innerText = `Página ${this.currentPage} de ${totalPages}`;
-        document.getElementById('btnPrev').disabled = this.currentPage <= 1;
-        document.getElementById('btnNext').disabled = this.currentPage >= totalPages;
-    }
-}; // <-- Esta es la llave que faltaba para cerrar el objeto app
-
-window.app = app;
-document.addEventListener('DOMContentLoaded', () => app.init());
+    window.app = app;
+    document.addEventListener('DOMContentLoaded', () => app.init());
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
